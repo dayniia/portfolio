@@ -68,13 +68,13 @@ export default function TechStack() {
                         variants={fadeUp}
                         className="text-text-muted text-base mb-14 max-w-xl"
                     >
-                        A curated set of technologies I use to design and build across the
-                        full stack.
+                        A practical stack I use to build APIs, data models, real-time
+                        features, and user interfaces end to end.
                     </motion.p>
 
                     <motion.div
                         variants={stagger}
-                        className="grid grid-cols-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3"
+                        className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3"
                     >
                         {techStack.map((tech) => (
                             <motion.div

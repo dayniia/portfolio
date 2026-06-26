@@ -13,10 +13,10 @@ const stagger = {
 }
 
 const highlights = [
-    { label: 'Modern Web Dev', desc: 'React · Next.js · TypeScript' },
-    { label: 'Full-Stack Arch', desc: 'APIs · Databases · Systems' },
-    { label: 'UI/UX Design', desc: 'Figma · Interaction Design' },
-    { label: 'Performance', desc: 'Optimization · Accessibility' },
+    { label: 'Backend Systems', desc: 'Node.js · Express · APIs' },
+    { label: 'Data & Auth', desc: 'MongoDB · PostgreSQL · JWT' },
+    { label: 'UI/UX Design', desc: 'Figma · Interaction Design · Accessibility' },
+    { label: 'Product Delivery', desc: 'React · TypeScript · Deployment' },
 ]
 
 export default function About() {
@@ -58,20 +58,19 @@ export default function About() {
                                 variants={fadeUp}
                                 className="text-text-muted leading-relaxed mb-5 text-base"
                             >
-                                I&apos;m Dina — a full-stack developer with a growing focus on
-                                frontend and UI/UX design. I&apos;m drawn to creating calm,
-                                thoughtful digital experiences, the kind that feel effortless
-                                to use but are carefully structured behind the scenes.
+                                I&apos;m Dina — a full-stack developer who likes building
+                                reliable products from the database up. I care about clean
+                                APIs, thoughtful data flow, and interfaces that make complex
+                                systems feel simple.
                             </motion.p>
 
                             <motion.p
                                 variants={fadeUp}
                                 className="text-text-muted leading-relaxed text-base"
                             >
-                                With expertise in modern web development, full-stack
-                                architecture, and interactive design, I enjoy blending
-                                creativity with logic and making sure what users see is just as
-                                strong as the systems powering it.
+                                With experience across frontend, backend architecture, and
+                                real-time features, I enjoy shipping applications that are
+                                practical, scalable, and easy to maintain.
                             </motion.p>
 
                             <motion.div variants={fadeUp} className="mt-10">

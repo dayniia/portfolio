@@ -3,7 +3,7 @@ import { useRef } from 'react'
 import { FiExternalLink, FiGithub } from 'react-icons/fi'
 import sideQuestImg from '../assets/sideQuest.jpg'
 import focusLogImg from '../assets/focuslog.png'
-import dashboardImg from '../assets/dashboard1.png'
+import campusSyncImg from '../assets/CampusSync.png'
 
 const fadeUp = {
     hidden: { opacity: 0, y: 30 },
@@ -16,10 +16,23 @@ const stagger = {
 const projects = [
     {
         number: '01',
+        name: 'CampusSync',
+        tagline: 'Real-time campus utility platform.',
+        description:
+            'A MERN campus platform that combines lost & found, a student marketplace, AI study notes, and AI interview prep. Includes a voice assistant for AI interview practice using speech recognition and synthesis. Backend highlights: Node.js, Express, MongoDB, Socket.io with Redis pub/sub, JWT auth with Redis-cached sessions, and Gemini API streaming. Deployed to Vercel.',
+        tech: ['React', 'Node.js', 'Express', 'MongoDB', 'Socket.io', 'Redis', 'JWT', 'Gemini API', 'Speech APIs'],
+        github: 'https://github.com/dayniia/CampusSync',
+        live: 'https://campus-sync-frontend-khaki.vercel.app/',
+        accent: '#60a5fa',
+        accentBg: 'rgba(96,165,250,0.08)',
+        image: campusSyncImg,
+    },
+    {
+        number: '02',
         name: 'SideQuest',
         tagline: "Track life's quiet, weird moments.",
         description:
-            "A way to log life's side quests — random colds, awkward encounters, rejections, or silly late-night Googles — so you can look back, notice patterns, laugh at the chaos, and reflect on your year without pressure.",
+            "A reflective journaling app for logging small life moments and spotting patterns over time. Built with React and TypeScript, with a structured component model that keeps capture, review, and filtering fast and maintainable.",
         tech: ['React', 'TypeScript'],
         github: 'https://github.com/dayniia/SideQuest',
         live: 'https://side-quest-delta.vercel.app/',
@@ -28,30 +41,17 @@ const projects = [
         image: sideQuestImg,
     },
     {
-        number: '02',
+        number: '03',
         name: 'FocusLog',
         tagline: 'Self-directed learning tracker.',
         description:
-            'A personal learning tracker designed to support consistent, self-directed learning. Organize courses and skills, log daily study activity, track progress and streaks, and view insights through a focused dashboard.',
+            'A self-directed learning tracker for organizing courses, logging study sessions, and tracking streaks. Built with React, TypeScript, and Tailwind CSS, with data flows shaped for clean dashboard reporting and easy persistence.',
         tech: ['React', 'TypeScript', 'Tailwind CSS'],
         github: 'https://github.com/dayniia/focuslog',
         live: 'https://focuslog-v.vercel.app/',
         accent: '#a78bfa',
         accentBg: 'rgba(167,139,250,0.06)',
         image: focusLogImg,
-    },
-    {
-        number: '03',
-        name: 'User Dashboard',
-        tagline: 'Modern SaaS admin experience.',
-        description:
-            'A modern SaaS Admin Dashboard built with a product-driven mindset and clean UI. Features user management, usage analytics, and a polished, dark-themed interface designed for clarity and efficiency.',
-        tech: ['React', 'TypeScript', 'Tailwind CSS'],
-        github: 'https://github.com/dayniia/dashboard',
-        live: 'https://dashboard-two-ebon-98.vercel.app/',
-        accent: '#a78bfa',
-        accentBg: 'rgba(167,139,250,0.06)',
-        image: dashboardImg,
     },
 ]
 
@@ -79,7 +79,7 @@ export default function Projects() {
                         variants={fadeUp}
                         className="font-display text-3xl md:text-4xl text-text-cream font-semibold mb-14"
                     >
-                        Things I&apos;ve{' '}
+                        Systems I&apos;ve{' '}
                         <span className="gradient-text">built</span>
                     </motion.h2>
 
@@ -93,9 +93,8 @@ export default function Projects() {
                             >
                                 {/* ── Project Image Area (Option B: Larger Previews) ── */}
                                 <div
-                                    className="relative w-full overflow-hidden"
+                                    className="relative w-full overflow-hidden h-52 sm:h-56 md:h-64 lg:h-72"
                                     style={{
-                                        height: '260px',
                                         background: `linear-gradient(135deg, ${project.accent}12 0%, ${project.accent}05 100%)`,
                                         borderBottom: `1px solid ${project.accent}18`,
                                     }}
@@ -108,6 +107,8 @@ export default function Projects() {
                                                 className={`w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 ${
                                                     project.name === 'SideQuest' 
                                                         ? 'object-center scale-[140%] translate-y-[-5%]' 
+                                                        : project.name === 'CampusSync'
+                                                            ? 'object-contain p-8 bg-[#07111f]'
                                                         : 'object-top'
                                                 }`}
                                             />

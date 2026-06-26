@@ -50,7 +50,7 @@ export default function Hero() {
                     transition={{ duration: 0.6, delay: 0.3 }}
                     className="text-text-muted text-lg md:text-xl font-light mb-3"
                 >
-                    Full-Stack Developer &mdash; Frontend &amp; UI/UX
+                    Full-Stack Developer &mdash; Backend &amp; Systems
                 </motion.p>
 
                 {/* Tagline */}
@@ -60,7 +60,7 @@ export default function Hero() {
                     transition={{ duration: 0.6, delay: 0.45 }}
                     className="text-text-muted/70 text-base md:text-lg font-light italic mb-10"
                 >
-                    I design beautiful interfaces, built on solid systems.
+                    I build product surfaces backed by APIs, auth, data models, and real-time systems.
                 </motion.p>
 
                 {/* CTA buttons */}
