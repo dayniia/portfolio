@@ -1,5 +1,4 @@
-import { useState, useEffect } from 'react'
-import { AnimatePresence } from 'framer-motion'
+import { useEffect, useState } from 'react'
 import Navbar from './components/Navbar'
 import Hero from './components/Hero'
 import About from './components/About'
@@ -13,31 +12,41 @@ export default function App() {
   const [loading, setLoading] = useState(true)
 
   useEffect(() => {
-    const timer = setTimeout(() => {
-      setLoading(false)
-    }, 2500) // 2.5 seconds for a premium feel
-    return () => clearTimeout(timer)
+    let cancelled = false
+
+    const reveal = () => {
+      if (!cancelled) setLoading(false)
+    }
+
+    const fallback = window.setTimeout(reveal, 500)
+    const fontsReady = document.fonts?.ready ?? Promise.resolve()
+
+    fontsReady.finally(() => {
+      window.clearTimeout(fallback)
+      window.setTimeout(reveal, 80)
+    })
+
+    return () => {
+      cancelled = true
+      window.clearTimeout(fallback)
+    }
   }, [])
 
+  if (loading) {
+    return <Loading />
+  }
+
   return (
-    <div className="min-h-screen bg-bg-primary">
-      <AnimatePresence mode="wait">
-        {loading ? (
-          <Loading key="loading" />
-        ) : (
-          <div key="content" className="overflow-x-hidden w-full relative">
-            <Navbar />
-            <main>
-              <Hero />
-              <About />
-              <Projects />
-              <TechStack />
-              <Contact />
-            </main>
-            <Footer />
-          </div>
-        )}
-      </AnimatePresence>
+    <div className="min-h-screen bg-cream text-ink content-fade-in">
+      <Navbar />
+      <main>
+        <Hero />
+        <About />
+        <Projects />
+        <TechStack />
+        <Contact />
+      </main>
+      <Footer />
     </div>
   )
 }
