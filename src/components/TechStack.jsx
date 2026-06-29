@@ -1,11 +1,11 @@
 import useReveal from '../hooks/useReveal'
+import SectionEyebrow from './SectionEyebrow'
 
 const stacks = [
-  { label: 'Frontend', value: 'HTML · CSS · JavaScript · React · TypeScript · Next.js · Tailwind CSS' },
-  { label: 'Backend', value: 'Node.js · Python · Express' },
-  { label: 'Data', value: 'MongoDB · PostgreSQL · Firebase' },
-  { label: 'Infrastructure', value: 'Docker · Vercel · AWS · Git' },
-  { label: 'Design', value: 'Figma' },
+  { label: '// frontend', items: ['React', 'Next.js', 'TypeScript', 'Tailwind CSS'] },
+  { label: '// backend', items: ['Node.js', 'Express', 'Python', 'Socket.io'] },
+  { label: '// data', items: ['MongoDB', 'PostgreSQL', 'Redis', 'Firebase'] },
+  { label: '// infra', items: ['Docker', 'Vercel', 'AWS', 'Git'] },
 ]
 
 export default function TechStack() {
@@ -13,18 +13,26 @@ export default function TechStack() {
   const visible = isVisible ? 'is-visible' : ''
 
   return (
-    <section className="section-block border-y border-border">
-      <div ref={ref} className={`section-shell reveal ${visible}`}>
-        <p className="text-xs uppercase tracking-[0.22em] text-muted">Stack</p>
-        <h2 className="font-display mt-4 text-4xl italic tracking-[-0.04em] text-ink md:text-5xl">
-          Tools I reach for
-        </h2>
+    <section id="stack" className="section-block border-b border-border">
+      <div ref={ref} className="section-shell">
+        <div className={`reveal ${visible}`}>
+          <SectionEyebrow>Tools I reach for</SectionEyebrow>
+        </div>
 
-        <div className="mt-12 grid gap-8 md:grid-cols-[9rem_1fr] md:gap-x-12 md:gap-y-10">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {stacks.map((stack) => (
-            <div key={stack.label} className="contents">
-              <p className="text-xs uppercase tracking-[0.22em] text-muted">{stack.label}</p>
-              <p className="text-lg leading-8 text-ink">{stack.value}</p>
+            <div 
+              key={stack.label} 
+              className={`reveal ${visible} rounded-xl border border-border bg-cream p-6 shadow-sm transition-all hover:-translate-y-1 hover:shadow-md`}
+            >
+              <p className="font-mono text-[11px] uppercase tracking-[0.1em] text-copper2">
+                {stack.label}
+              </p>
+              <ul className="mt-4 space-y-1 text-[14px] font-medium leading-[2.1] text-ink">
+                {stack.items.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
             </div>
           ))}
         </div>

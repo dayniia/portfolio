@@ -14,8 +14,8 @@ html {
 
 html,
 body {
-  background-color: #faf8f3;
-  color: #1c1a14;
+  background-color: #d4c4b0;
+  color: #2e2016;
   font-family: 'DM Sans', system-ui, sans-serif;
   font-weight: 300;
   overflow-x: hidden;
@@ -26,23 +26,42 @@ body {
   width: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: #faf8f3;
+  background: #e8ddd0;
 }
 ::-webkit-scrollbar-thumb {
-  background: #cfc6b6;
+  background: #c8b89a;
   border-radius: 3px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #b8ae9e;
+  background: #b0a080;
 }
 
 ::selection {
-  background: rgba(122, 158, 126, 0.18);
-  color: #1c1a14;
+  background: rgba(160, 82, 45, 0.15);
+  color: #2e2016;
 }
 
 .font-display {
-  font-family: 'DM Serif Display', Georgia, serif;
+  font-family: 'Playfair Display', Georgia, serif;
+}
+
+.site-shell {
+  margin: 0 auto;
+  max-width: 1120px;
+  overflow: hidden;
+  border-left: 1px solid rgba(100, 70, 40, 0.18);
+  border-right: 1px solid rgba(100, 70, 40, 0.18);
+  background: #e8ddd0;
+}
+
+.grain {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.04;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 160px;
 }
 
 .section-shell {
@@ -53,15 +72,22 @@ body {
 }
 
 .section-block {
-  padding-top: 5rem;
-  padding-bottom: 5rem;
+  padding-top: 3rem;
+  padding-bottom: 3rem;
+}
+
+@media (min-width: 768px) {
+  .section-block {
+    padding-top: 3.5rem;
+    padding-bottom: 3.5rem;
+  }
 }
 
 .reveal,
 .hero-reveal,
 .page-enter {
   opacity: 0;
-  transform: translateY(12px);
+  transform: translateY(14px);
 }
 
 .reveal {
@@ -117,7 +143,7 @@ body {
   bottom: 0;
   width: 0;
   height: 1px;
-  background: #1c1a14;
+  background: #2e2016;
   transition: width 200ms ease-out;
 }
 
@@ -126,56 +152,46 @@ body {
   width: 100%;
 }
 
-.text-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
-  color: #1c1a14;
-  border-bottom: 1px solid #1c1a14;
-  padding-bottom: 0.08rem;
-  transition: color 150ms ease;
-}
-
-.text-link-muted {
-  display: inline-flex;
-  align-items: center;
-  color: #7a7060;
-  transition: color 150ms ease;
-}
-
-.text-link-muted:hover,
-.text-link-muted:focus-visible {
-  color: #1c1a14;
-}
-
-.text-link:hover .arrow-slide,
-.text-link:focus-visible .arrow-slide {
-  transform: translateX(4px);
-}
-
-.arrow-slide {
+.btn-dark {
   display: inline-block;
-  transition: transform 150ms ease;
-}
-
-.btn {
-  background: #1c1a14;
-  color: #faf8f3;
+  background: #2e2016;
+  color: #f4ede0;
+  padding: 0.75rem 1.625rem;
+  font-size: 11px;
+  border: none;
+  cursor: pointer;
+  border-radius: 3px;
+  font-family: 'DM Sans', system-ui, sans-serif;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
   transition: background 150ms ease;
 }
 
-.btn:hover,
-.btn:focus-visible {
-  background: #2e2b22;
+.btn-dark:hover,
+.btn-dark:focus-visible {
+  background: #8b4513;
 }
 
-.email-link {
-  transition: color 150ms ease;
+.btn-out {
+  display: inline-block;
+  background: none;
+  border: 1px solid rgba(100, 70, 40, 0.18);
+  color: #5c4030;
+  padding: 0.6875rem 1.375rem;
+  font-size: 11px;
+  cursor: pointer;
+  border-radius: 3px;
+  font-family: 'DM Sans', system-ui, sans-serif;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: border-color 150ms ease;
 }
 
-.email-link:hover,
-.email-link:focus-visible {
-  color: #7a7060;
+.btn-out:hover,
+.btn-out:focus-visible {
+  border-color: #9a7a60;
 }
 
 .project-card {
@@ -186,9 +202,25 @@ body {
   transform: translateY(-3px);
 }
 
+.scroll-dot {
+  animation: scrollDot 1.6s ease-in-out infinite;
+}
+
+@keyframes scrollDot {
+  0%,
+  100% {
+    transform: translateY(-4px);
+    opacity: 0.4;
+  }
+  50% {
+    transform: translateY(4px);
+    opacity: 1;
+  }
+}
+
 .placeholder {
-  background: #f0ece2;
-  border: 1px solid #e0dbd0;
+  background: #d8cbb8;
+  border: 1px solid rgba(100, 70, 40, 0.18);
 }
 
 .content-fade-in {

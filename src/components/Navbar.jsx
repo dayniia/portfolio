@@ -1,4 +1,6 @@
 import { useEffect, useState } from 'react'
+import { motion, AnimatePresence } from 'framer-motion'
+import { FiMenu, FiX } from 'react-icons/fi'
 
 const links = [
   { label: 'Work', href: '#work' },
@@ -7,15 +9,8 @@ const links = [
 ]
 
 export default function Navbar() {
-  const [scrolled, setScrolled] = useState(false)
   const [entered, setEntered] = useState(false)
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 12)
-    onScroll()
-    window.addEventListener('scroll', onScroll, { passive: true })
-    return () => window.removeEventListener('scroll', onScroll)
-  }, [])
+  const [menuOpen, setMenuOpen] = useState(false)
 
   useEffect(() => {
     const frame = requestAnimationFrame(() => setEntered(true))
@@ -23,42 +18,82 @@ export default function Navbar() {
   }, [])
 
   return (
-    <header
-      className={`sticky top-0 z-40 transition-colors duration-200 ${
-        scrolled ? 'border-b border-border bg-cream/90 backdrop-blur-sm' : 'bg-transparent'
-      }`}
-    >
-      <nav
-        className={`section-shell flex h-16 items-center justify-between page-enter ${
-          entered ? 'is-visible' : ''
-        }`}
-      >
-        <a href="#top" className="text-sm font-medium tracking-wide text-ink">
-          Dina Fikru
-        </a>
-
-        <div className="absolute left-1/2 hidden -translate-x-1/2 items-center gap-10 text-sm text-muted md:flex">
-          {links.map((link) => (
-            <a key={link.href} className="nav-link" href={link.href}>
-              {link.label}
+    <>
+      <header className="sticky top-0 z-40 border-b border-border bg-bg2">
+        <nav
+          className={`section-shell flex h-[58px] items-center justify-between page-enter ${
+            entered ? 'is-visible' : ''
+          }`}
+        >
+          <div className="flex items-center gap-4">
+            <a
+              href="#top"
+              className="relative z-50 flex h-[38px] w-[38px] shrink-0 items-center justify-center rounded-full bg-ink font-display text-base font-bold italic text-cream"
+              aria-label="Dina Fikru home"
+            >
+              DF
             </a>
-          ))}
-        </div>
-
-        <div className="flex items-center gap-6 text-sm text-muted md:gap-0">
-          <div className="flex items-center gap-5 md:hidden">
-            {links.map((link) => (
-              <a key={link.href} className="nav-link" href={link.href}>
-                {link.label}
-              </a>
-            ))}
+            <div className="hidden items-center gap-6 sm:flex">
+              {links.map((link) => (
+                <a
+                  key={link.href}
+                  className="font-mono text-[13px] uppercase tracking-[0.08em] text-ink2 transition-colors hover:text-ink"
+                  href={link.href}
+                >
+                  {link.label}
+                </a>
+              ))}
+            </div>
           </div>
-          <span
-            className="hidden h-2 w-2 border border-border bg-cream md:inline-block"
-            aria-hidden="true"
-          />
-        </div>
-      </nav>
-    </header>
+
+          <div className="flex items-center gap-2.5">
+            <a
+              href="#contact"
+              className="hidden h-[34px] w-[34px] items-center justify-center rounded-full border border-border bg-cream text-base text-ink2 transition-colors hover:text-ink sm:flex"
+              aria-label="Contact Dina Fikru"
+            >
+              ✉
+            </a>
+            
+            <button
+              onClick={() => setMenuOpen(!menuOpen)}
+              className="relative z-50 flex h-[34px] w-[34px] items-center justify-center rounded-full border border-border bg-cream text-ink2 transition-colors hover:text-ink sm:hidden"
+              aria-label="Toggle menu"
+            >
+              {menuOpen ? <FiX size={16} /> : <FiMenu size={16} />}
+            </button>
+          </div>
+        </nav>
+
+        <AnimatePresence>
+          {menuOpen && (
+            <motion.div
+              initial={{ opacity: 0, y: -10 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -10 }}
+              transition={{ duration: 0.2 }}
+              className="absolute left-0 right-0 top-[58px] z-30 flex flex-col border-b border-border bg-bg2 px-6 py-6 shadow-sm sm:hidden"
+            >
+              <div className="flex flex-col gap-6">
+                {links.map((link, i) => (
+                  <motion.a
+                    key={link.href}
+                    href={link.href}
+                    onClick={() => setMenuOpen(false)}
+                    initial={{ opacity: 0, x: -10 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    exit={{ opacity: 0, x: -10 }}
+                    transition={{ delay: i * 0.05 }}
+                    className="font-display text-2xl tracking-[-0.01em] text-ink"
+                  >
+                    {link.label}
+                  </motion.a>
+                ))}
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </header>
+    </>
   )
 }

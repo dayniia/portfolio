@@ -1,7 +1,6 @@
 # Dina Fikru — Personal Portfolio
 
-A personal portfolio with a dark lo-fi aesthetic. This project showcases my work as a Full-Stack Developer, featuring smooth animations, a curated tech stack, and a sleek user experience.
-
+A personal portfolio with a lo-fi aesthetic. This project showcases my work as a Full-Stack Developer, featuring smooth animations, a curated tech stack, and a sleek user experience.
 
 ## ✨ Features
 
@@ -31,58 +30,53 @@ A personal portfolio with a dark lo-fi aesthetic. This project showcases my work
 ### Installation
 
 1. Clone the repository:
-   ```bash
+  ```bash
    git clone https://github.com/dayniia/portfolio.git
-   ```
-
+  ```
 2. Navigate to the project directory:
-   ```bash
+  ```bash
    cd portfolio
-   ```
-
+  ```
 3. Install dependencies:
-   ```bash
+  ```bash
    npm install
-   ```
+  ```
 
 ### Contact Form Setup (EmailJS)
 
 The contact form uses EmailJS to send emails. To enable it:
 
 1. **Sign up for EmailJS**: Go to [https://www.emailjs.com/](https://www.emailjs.com/) and create a free account.
-
 2. **Add Email Service**:
-   - Go to "Email Services" in the dashboard.
-   - Click "Add New Service".
-   - Choose your email provider (Gmail, Outlook, etc.).
-   - Follow the setup instructions.
-
+  - Go to "Email Services" in the dashboard.
+  - Click "Add New Service".
+  - Choose your email provider (Gmail, Outlook, etc.).
+  - Follow the setup instructions.
 3. **Create Email Template**:
-   - Go to "Email Templates" in the dashboard.
-   - Click "Create New Template".
-   - Use these template variables:
-     - `{{from_name}}` - Sender's name
-     - `{{from_email}}` - Sender's email
-     - `{{message}}` - Message content
-     - `{{to_email}}` - Your email (recipient)
-     - `{{reply_to}}` - Reply-to email
-   - Set the subject and body of your email template.
-
+  - Go to "Email Templates" in the dashboard.
+  - Click "Create New Template".
+  - Use these template variables:
+    - `{{from_name}}` - Sender's name
+    - `{{from_email}}` - Sender's email
+    - `{{message}}` - Message content
+    - `{{to_email}}` - Your email (recipient)
+    - `{{reply_to}}` - Reply-to email
+  - Set the subject and body of your email template.
 4. **Get Your Credentials**:
-   - **Service ID**: Found in "Email Services" section.
-   - **Template ID**: Found in "Email Templates" section.
-   - **Public Key**: Found in "Account" → "General" → "API Keys".
-
+  - **Service ID**: Found in "Email Services" section.
+  - **Template ID**: Found in "Email Templates" section.
+  - **Public Key**: Found in "Account" → "General" → "API Keys".
 5. Create a `.env` file in the root directory and add your EmailJS credentials:
-   ```env
+  ```env
    VITE_EMAIL_SERVICE_ID=your_service_id
    VITE_EMAIL_TEMPLATE_ID=your_template_id
    VITE_EMAIL_PUBLIC_KEY=your_public_key
-   ```
+  ```
 
 ### Running Locally
 
 To start the development server:
+
 ```bash
 npm run dev
 ```
@@ -92,6 +86,7 @@ The application will be available at `http://localhost:5173`.
 ### Building for Production
 
 To create an optimized production build:
+
 ```bash
 npm run build
 ```
